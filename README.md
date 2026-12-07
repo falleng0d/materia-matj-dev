@@ -21,7 +21,9 @@ bun run dev
 
 ## GitHub Pages
 
-Set the repository’s **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The Pages workflow builds pull requests and publishes pushes to `main`. It can also be started manually from the Actions tab.
+[Open the live portfolio](https://falleng0d.github.io/materia-matj-dev/).
+
+GitHub Pages serves the root of the `gh-pages` branch. Pull requests run the Astro build. On a push to `main`, the workflow copies the built files to `gh-pages` and requests publication. To publish again, run **Build and publish portfolio** from the Actions tab.
 
 The workflow derives the project-site URL from the repository owner and name. If you connect a custom domain, set the Actions repository variable `PAGES_URL` to its full URL for navigation, canonical URLs, and assets. To reproduce a project-site build locally:
 
