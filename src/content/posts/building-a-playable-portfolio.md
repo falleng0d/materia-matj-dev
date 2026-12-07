@@ -10,7 +10,7 @@ The computer on the homepage has three programs. You can type a command, play a 
 
 ## Start with a static page
 
-Astro writes the navigation, project descriptions, and posts into the HTML during the build. A visitor can follow a project link before the workstation script has started. The interactive part occupies a single component and only needs the browser’s native APIs.
+Astro writes the navigation, project descriptions, and posts into the HTML during the build. A visitor can follow a project link before the workstation script has started. Astro renders the Materia UI command menu into HTML. The program controls then use native browser APIs for keyboard input, drawing, and sound.
 
 The terminal has a deliberately small vocabulary. Try `whoami` to see who built the site, or `projects` to open the project archive. An allowlist maps each command to a response or a local route. That keeps the prompt predictable and makes it easy to discover with `help`.
 
@@ -18,7 +18,7 @@ The terminal has a deliberately small vocabulary. Try `whoami` to see who built 
 
 The original workstation artwork uses a limited palette, an angled keyboard, and a few bright pixels in the glass. Switching modes swaps the image on the monitor. Opening the program brings its controls up to a size that also works on a phone.
 
-The program window uses Materia UI’s bevels and controls. The rest of the page uses quieter borders so that the little machine gets to have a personality of its own.
+The program window, navigation, and project cards share Materia UI’s Classic Blue palette and silver bevels. Switch the playground to Code to read the React component that renders the command menu.
 
 ## Make the playful parts optional
 

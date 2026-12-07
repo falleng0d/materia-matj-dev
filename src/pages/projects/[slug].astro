@@ -24,25 +24,25 @@ const { project } = Astro.props;
       <ArrowLeft size={15} />
       All projects
     </a>
-    <header class="detail-head">
+    <header class="mako-window detail-head">
       <div class="meta accent">{project.kind}</div>
       <h1>{project.title}</h1>
       <p>{project.description}</p>
       <div class="tags">
         {project.tags.map((t) => (
-          <span>{t}</span>
+          <span class="mako-badge">{t}</span>
         ))}
       </div>
     </header>
     <ProjectArt project={project} />
-    <div class="prose">
+    <div class="mako-window prose">
       <h2>About the project</h2>
       {project.notes.map((note) => (
         <p>{note}</p>
       ))}
     </div>
     <a
-      class="primary-btn"
+      class="mako-button primary-btn"
       href={"https://github.com/falleng0d/" + project.repo}
     >
       View on GitHub

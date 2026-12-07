@@ -1,4 +1,5 @@
 ---
+import { Window, Badge } from "@bruceblay/materia-ui";
 import Site from "../layouts/Site.astro";
 import Workstation from "../components/Workstation.astro";
 import SectionHead from "../components/SectionHead.astro";
@@ -8,87 +9,74 @@ import PostList from "../components/PostList.astro";
 import { featured, latestProjects } from "../data/projects";
 import { getPosts, displayDate } from "../lib/blog";
 import { at } from "../lib/paths";
-import ArrowRight from "@lucide/astro/icons/arrow-right";
-import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
-import MapPin from "@lucide/astro/icons/map-pin";
-import Folder from "@lucide/astro/icons/folder";
-import BookOpen from "@lucide/astro/icons/book-open";
 const posts = await getPosts();
 const lead = posts.find((post) => post.data.featured) || posts[0];
 ---
 
 <Site>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="hero-meta">
-        <span class="status-dot"></span> SOFTWARE ENGINEER <i></i>
-        <span class="place">
-          <MapPin size={12} /> BERLIN, DE
-        </span>
+  <section class="mako-window profile" aria-labelledby="profile-name">
+    <img
+      class="city"
+      src={at("art/berlin-night.png")}
+      alt=""
+      width="400"
+      height="145"
+    />
+    <div class="profile-copy">
+      <div class="crumb">
+        Portfolio <span>›</span> Home
       </div>
-      <h1>
-        Mateus
-        <br />
-        Junior<span class="period">.</span>
-      </h1>
-      <p>
+      <h1 id="profile-name">Mateus Junior</h1>
+      <p class="role">
+        Software Engineer <span>·</span> Berlin, Germany
+      </p>
+      <p class="intro">
         I build developer tools, desktop apps, and playful interfaces for the
         web.
       </p>
-      <div class="hero-actions">
-        <a class="primary-btn" href={at("projects/")}>
-          <Folder size={16} />
-          Explore projects
-          <ArrowRight size={16} />
-        </a>
-        <a class="secondary-btn" href={at("blog/")}>
-          <BookOpen size={16} />
-          Read the blog
-        </a>
-      </div>
     </div>
-    <Workstation />
   </section>
-  <section class="home-block feature-block">
+  <Workstation />
+  <section id="featured-project" class="home-block mako-window feature">
     <SectionHead
       title="Featured project"
       href={at("projects/")}
       label="All projects"
     />
-    <article class="feature-card">
+    <div class="mako-separator"></div>
+    <div class="feature-body">
       <a
-        tabindex="-1"
-        aria-hidden="true"
-        href={at("projects/" + featured.slug + "/")}
         class="feature-image"
+        href={at("projects/" + featured.slug + "/")}
+        aria-label={"Explore " + featured.title}
       >
         <ProjectArt project={featured} />
       </a>
       <div class="feature-copy">
-        <div class="meta accent">
-          <span class="label-line"></span>
-          {featured.kind}
-        </div>
+        <div class="meta">{featured.kind}</div>
         <h3>
           <a href={at("projects/" + featured.slug + "/")}>{featured.title}</a>
         </h3>
         <p>{featured.description}</p>
         <div class="tags">
           {featured.tags.map((t) => (
-            <span>{t}</span>
+            <Badge>{t}</Badge>
           ))}
         </div>
-        <a
-          class="text-link accent feature-link"
-          href={at("projects/" + featured.slug + "/")}
-        >
-          View project <ArrowUpRight size={16} />
+        <a class="mako-button" href={at("projects/" + featured.slug + "/")}>
+          View project ›
         </a>
       </div>
-    </article>
+    </div>
   </section>
-  <section class="home-block">
-    <SectionHead title="Latest projects" />
+  <section id="latest-projects" class="home-block">
+    <Window className="list-heading">
+      <SectionHead
+        title="Latest projects"
+        href={at("projects/")}
+        label="Project archive"
+      />
+    </Window>
     <div class="card-grid">
       {latestProjects.slice(0, 3).map((project) => (
         <ProjectCard project={project} />
@@ -96,35 +84,28 @@ const lead = posts.find((post) => post.data.featured) || posts[0];
     </div>
   </section>
   {lead && (
-    <section class="home-block">
+    <section id="featured-post" class="mako-window home-block featured-post">
       <SectionHead
         title="Featured blog post"
         href={at("blog/")}
         label="All posts"
       />
-      <a class="featured-post" href={at("blog/" + lead.id + "/")}>
-        <div class="feature-note-art" aria-hidden="true">
-          <div class="mini-window">
-            <span>~/workstation</span>
-            <strong>&gt;_</strong>
-          </div>
+      <div class="mako-separator"></div>
+      <div class="featured-post-copy">
+        <div class="meta">
+          {lead.data.category} · {displayDate(lead.data.published)}
         </div>
-        <div class="featured-post-copy">
-          <div class="meta accent">
-            {lead.data.category}
-            <span class="meta-divider"> / </span>
-            {displayDate(lead.data.published)}
-          </div>
-          <h3>{lead.data.title}</h3>
-          <p>{lead.data.description}</p>
-          <span class="text-link accent">
-            Read post <ArrowRight size={15} />
-          </span>
-        </div>
-      </a>
+        <h3>
+          <a href={at("blog/" + lead.id + "/")}>{lead.data.title}</a>
+        </h3>
+        <p>{lead.data.description}</p>
+        <a class="mako-button" href={at("blog/" + lead.id + "/")}>
+          Read post ›
+        </a>
+      </div>
     </section>
   )}
-  <section class="home-block last-block">
+  <section id="recent-posts" class="mako-window home-block">
     <SectionHead title="Recent blog posts" />
     <PostList
       posts={posts.filter((post) => post.id !== lead?.id).slice(0, 3)}

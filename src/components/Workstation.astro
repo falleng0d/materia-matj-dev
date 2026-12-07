@@ -1,69 +1,73 @@
 ---
-import Terminal from "@lucide/astro/icons/terminal";
-import Activity from "@lucide/astro/icons/activity";
-import Grid from "@lucide/astro/icons/grid-2x2";
-import Gamepad from "@lucide/astro/icons/gamepad-2";
-import Pointer from "@lucide/astro/icons/mouse-pointer-2";
 import X from "@lucide/astro/icons/x";
+import { Code } from "astro:components";
 import { at } from "../lib/paths";
-const modes = [
-  { id: "terminal", name: "Terminal", icon: Terminal },
-  { id: "wave", name: "Synth", icon: Activity },
-  { id: "pixel", name: "Pixel", icon: Grid },
-];
+import ProgramMenu from "./ProgramMenu";
+import programSource from "./ProgramMenu.tsx?raw";
 ---
 
-<div class="workstation" data-station data-base={at()}>
-  <div class="window-head">
-    <span>
-      <Gamepad size={15} /> playground.exe
-    </span>
-    <span class="live">
-      <i></i> LIVE
-    </span>
-  </div>
-  <button
-    type="button"
-    class="machine-stage"
-    data-open
-    aria-labelledby="launch-label"
-  >
-    <i class="reg r1" aria-hidden="true">
-      +
-    </i>
-    <i class="reg r2" aria-hidden="true">
-      +
-    </i>
-    <i class="reg r3" aria-hidden="true">
-      +
-    </i>
-    <i class="reg r4" aria-hidden="true">
-      +
-    </i>
-    <img
-      data-machine
-      src={at("art/terminal.png")}
-      width="405"
-      height="282"
-      alt="Pixel art of a beige desktop computer with a green phosphor screen, keyboard, and wired mouse"
-      fetchpriority="high"
-    />
-    <span class="play-hint">
-      <Pointer size={12} /><span id="launch-label">Open terminal</span>
-    </span>
-  </button>
-  <div class="modebar" role="group" aria-label="Workstation mode">
-    <span class="mode-label">MODE</span>
-    {modes.map(({ id, name, icon: Icon }, i) => (
+<section
+  class="workstation"
+  id="playground"
+  data-station
+  data-base={at()}
+  aria-labelledby="play-title"
+>
+  <div class="mako-window playground-bar">
+    <h2 id="play-title">Playground</h2>
+    <div class="mako-tabs-list" role="tablist" aria-label="Playground view">
       <button
+        id="preview-tab"
         type="button"
-        data-mode={id}
-        aria-pressed={i === 0 ? "true" : "false"}
+        class="mako-tabs-tab"
+        role="tab"
+        aria-selected="true"
+        data-selected=""
+        aria-controls="preview-pane"
       >
-        <Icon size={14} />
-        {name}
+        Preview
       </button>
-    ))}
+      <button
+        id="code-tab"
+        type="button"
+        class="mako-tabs-tab"
+        role="tab"
+        aria-selected="false"
+        tabindex="-1"
+        aria-controls="code-pane"
+      >
+        Code
+      </button>
+    </div>
+  </div>
+  <div
+    id="preview-pane"
+    role="tabpanel"
+    aria-labelledby="preview-tab"
+    class="mako-window stage"
+  >
+    <div class="machine-art">
+      <img
+        data-machine
+        src={at("art/terminal.png")}
+        width="405"
+        height="282"
+        alt="Pixel art of a desktop workstation with a CRT monitor and wired keyboard."
+        fetchpriority="high"
+      />
+    </div>
+    <ProgramMenu />
+  </div>
+  <div
+    id="code-pane"
+    role="tabpanel"
+    aria-labelledby="code-tab"
+    class="mako-window code-pane"
+    tabindex="0"
+    hidden
+  >
+    <p>ProgramMenu.tsx</p>
+    <Code code={programSource.trim()} lang="tsx" theme="github-dark" />
   </div>
   <dialog class="program mako-window" aria-labelledby="program-title">
     <div class="program-head">
@@ -131,7 +135,7 @@ const modes = [
   <noscript>
     <p class="no-js">Enable JavaScript to play with the workstation.</p>
   </noscript>
-</div>
+</section>
 <script>
   import "../lib/workstation";
 </script>

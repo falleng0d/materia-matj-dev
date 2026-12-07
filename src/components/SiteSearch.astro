@@ -1,0 +1,100 @@
+---
+import { latestProjects } from "../data/projects";
+import { getPosts } from "../lib/blog";
+import { at } from "../lib/paths";
+const posts = await getPosts();
+const results = [
+  ...latestProjects.map((p) => ({
+    title: p.title,
+    type: "Project",
+    href: at("projects/" + p.slug + "/"),
+  })),
+  ...posts.map((p) => ({
+    title: p.data.title,
+    type: "Post",
+    href: at("blog/" + p.id + "/"),
+  })),
+];
+---
+
+<button
+  type="button"
+  id="search-trigger"
+  class="mako-button search-trigger"
+  aria-haspopup="dialog"
+>
+  <span>Search portfolio…</span>
+  <kbd>⌘K</kbd>
+</button>
+<dialog id="site-search" class="mako-window" aria-labelledby="search-title">
+  <header class="dialog-head">
+    <h2 id="search-title">Search portfolio</h2>
+    <button type="button" class="mako-button dismiss-search">
+      Close
+    </button>
+  </header>
+  <input
+    class="mako-input"
+    type="search"
+    aria-label="Search projects and posts"
+    placeholder="Find a project or a post…"
+  />
+  <div class="search-results">
+    {results.map((r) => (
+      <a class="mako-list-item" href={r.href}>
+        <span>{r.title}</span>
+        <small>{r.type}</small>
+      </a>
+    ))}
+  </div>
+  <p class="search-empty" hidden>
+    No matches.
+  </p>
+</dialog>
+<script>
+  const search = document.querySelector<HTMLDialogElement>("#site-search")!;
+  const trigger = document.querySelector<HTMLButtonElement>("#search-trigger")!;
+  const field = search.querySelector("input")!;
+  const results = [
+    ...search.querySelectorAll<HTMLAnchorElement>(".search-results a"),
+  ];
+  const empty = search.querySelector<HTMLElement>(".search-empty")!;
+  function filter() {
+    const term = field.value.trim().toLowerCase();
+    results.forEach(
+      (link) => (link.hidden = !link.textContent?.toLowerCase().includes(term)),
+    );
+    empty.hidden = results.some((link) => !link.hidden);
+  }
+  function openSearch() {
+    field.value = "";
+    filter();
+    search.showModal();
+    field.focus();
+  }
+  trigger.addEventListener("click", openSearch);
+  search
+    .querySelector(".dismiss-search")!
+    .addEventListener("click", () => search.close());
+  document.addEventListener("keydown", (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      if (search.open) search.close();
+      else if (!document.querySelector("dialog[open]")) openSearch();
+    }
+  });
+  field.addEventListener("input", filter);
+  field.addEventListener("keydown", (event) => {
+    const first = results.find((link) => !link.hidden);
+    if (event.key === "ArrowDown" && first) {
+      event.preventDefault();
+      first.focus();
+    }
+    if (event.key === "Enter" && first) first.click();
+  });
+  trigger.querySelector("kbd")!.textContent = /Mac|iPhone|iPad/.test(
+    navigator.platform,
+  )
+    ? "⌘K"
+    : "Ctrl K";
+</script>

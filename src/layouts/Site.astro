@@ -1,11 +1,11 @@
 ---
-import Terminal from "@lucide/astro/icons/terminal";
-import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import { Badge } from "@bruceblay/materia-ui";
 import { at } from "../lib/paths";
-import "@fontsource-variable/space-grotesk";
-import "@fontsource/ibm-plex-mono/latin-400.css";
-import "@fontsource/ibm-plex-mono/latin-500.css";
-import "@bruceblay/materia-ui-css";
+import { projects } from "../data/projects";
+import { getPosts } from "../lib/blog";
+import Settings from "../components/Settings";
+import SiteSearch from "../components/SiteSearch.astro";
+import "@bruceblay/materia-ui/styles.css";
 import "../styles/site.css";
 
 interface Props {
@@ -21,14 +21,27 @@ const {
 const fullTitle = title
   ? title + " | Mateus Junior"
   : "Mateus Junior — Software Engineer in Berlin";
+const nav = [
+  { name: "Home", href: at() },
+  { name: "Projects", href: at("projects/") },
+  { name: "Blog", href: at("blog/") },
+];
+const sections = [
+  ["playground", "Playground"],
+  ["featured-project", "Featured project"],
+  ["latest-projects", "Latest projects"],
+  ["featured-post", "Featured post"],
+  ["recent-posts", "Recent posts"],
+];
+const posts = await getPosts();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mako-theme="classic">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#111312" />
+    <meta name="theme-color" content="#000050" />
     <meta name="description" content={description} />
     <title>{fullTitle}</title>
     <meta property="og:title" content={fullTitle} />
@@ -38,59 +51,112 @@ const fullTitle = title
     {import.meta.env.PROD && Astro.site?.hostname !== "localhost" && (
       <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     )}
+    <script is:inline>
+      try {
+        const t = localStorage.getItem("matj:theme");
+        if (["mako", "crimson", "amethyst", "midnight", "gold"].includes(t))
+          document.documentElement.dataset.makoTheme = t;
+      } catch {}
+    </script>
   </head>
-  <body>
-    <a href="#main" class="skip">
+  <body class="mako-root">
+    <a href="#main" class="skip mako-button">
       Skip to content
     </a>
-    <header class="site-header">
-      <div class="shell header-inner">
-        <a class="brand" href={at()} aria-label="matj.dev home">
-          <span class="brand-icon">
-            <Terminal size={20} strokeWidth={2.6} />
-          </span>
-          matj<span class="brand-extension">.dev</span>
+    <header class="mako-window topbar">
+      <a class="brand" href={at()} aria-label="matj.dev home">
+        <span
+          class="mako-materia-orb mako-materia-orb--support"
+          aria-hidden="true"
+        ></span>
+        matj.dev
+      </a>
+      <span class="brand-badge">
+        <Badge variant="cyan">Portfolio</Badge>
+      </span>
+      <div class="top-tools">
+        <SiteSearch />
+        <Settings client:load />
+        <a class="mako-button github" href="https://github.com/falleng0d">
+          GitHub ↗
         </a>
-        <nav aria-label="Main navigation">
-          {(["Home", "Projects", "Blog"] as const).map((item) => (
-            <a
-              class:list={["nav-link", { current: section === item }]}
-              aria-current={section === item ? "page" : undefined}
-              href={at(item === "Home" ? "" : item.toLowerCase() + "/")}
-            >
-              {item}
-            </a>
-          ))}
-          <a class="gh-link" href="https://github.com/falleng0d">
-            GitHub <ArrowUpRight size={14} />
-          </a>
-        </nav>
       </div>
     </header>
-    <main id="main" class="shell">
-      <slot />
-    </main>
-    <footer class="site-footer">
-      <div class="shell footer-inner">
-        <a class="brand" href={at()}>
-          <span class="brand-icon">
-            <Terminal size={17} strokeWidth={2.6} />
-          </span>
-          matj<span class="brand-extension">.dev</span>
-        </a>
-        <small>© {new Date().getUTCFullYear()} Mateus Junior</small>
-        <div class="footer-links">
-          <a href="mailto:mateus@matj.dev">
-            Email <ArrowUpRight size={12} />
-          </a>
-          <a href="https://www.linkedin.com/in/matjdev/">
-            LinkedIn <ArrowUpRight size={12} />
-          </a>
-          <a href="https://github.com/falleng0d">
-            GitHub <ArrowUpRight size={12} />
-          </a>
+    <div class="layout">
+      <aside class="mako-window sidebar">
+        <nav aria-label="Main navigation">
+          <h2 class="side-label">Menu</h2>
+          <div class="nav-group">
+            {nav.map((link) => (
+              <a
+                class="mako-list-item nav-item"
+                aria-current={
+                  section === link.name && title !== "Page not found"
+                    ? title && title !== section
+                      ? "location"
+                      : "page"
+                    : undefined
+                }
+                data-selected={
+                  section === link.name && title !== "Page not found"
+                    ? ""
+                    : undefined
+                }
+                href={link.href}
+              >
+                {link.name}
+              </a>
+            ))}
+          </div>
+        </nav>
+        <div class="side-details">
+          <div class="mako-separator"></div>
+          <h2 class="side-label">
+            {section === "Home" && !title ? "On this page" : "Collection"}
+          </h2>
+          <div class="nav-group secondary-nav">
+            {section === "Home" && !title ? (
+              sections.map(([id, name]) => (
+                <a class="mako-list-item nav-item" href={"#" + id}>
+                  {name}
+                </a>
+              ))
+            ) : (
+              <>
+                <a class="mako-list-item nav-item" href={at("projects/")}>
+                  Projects <small>{projects.length}</small>
+                </a>
+                <a class="mako-list-item nav-item" href={at("blog/")}>
+                  Posts <small>{posts.length}</small>
+                </a>
+              </>
+            )}
+          </div>
+          <div class="mako-separator"></div>
+          <h2 class="side-label">Contact</h2>
+          <div class="nav-group secondary-nav">
+            <a class="mako-list-item nav-item" href="mailto:mateus@matj.dev">
+              Email ↗
+            </a>
+            <a
+              class="mako-list-item nav-item"
+              href="https://www.linkedin.com/in/matjdev/"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
         </div>
+      </aside>
+      <div class="content-column">
+        <main id="main">
+          <slot />
+        </main>
+        <footer>
+          <span>© {new Date().getUTCFullYear()} Mateus Junior</span>
+          <a href="mailto:mateus@matj.dev">Email ↗</a>
+          <a href="https://github.com/falleng0d">GitHub ↗</a>
+        </footer>
       </div>
-    </footer>
+    </div>
   </body>
 </html>

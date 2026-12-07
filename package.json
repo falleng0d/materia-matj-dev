@@ -9,10 +9,15 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@bruceblay/materia-ui-css": "0.1.2",
-    "@fontsource-variable/space-grotesk": "^5.2.0",
-    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@astrojs/react": "^7.1.9",
+    "@bruceblay/materia-ui": "0.1.2",
     "@lucide/astro": "^1.88.0",
-    "astro": "7.4.14"
+    "astro": "7.4.14",
+    "react": "19",
+    "react-dom": "19"
+  },
+  "devDependencies": {
+    "@types/react": "19",
+    "@types/react-dom": "19"
   }
 }

@@ -17,14 +17,42 @@ if (station) {
   modes.forEach((button) =>
     button.addEventListener("click", () => {
       mode = button.dataset.mode!;
-      modes.forEach((other) =>
-        other.setAttribute("aria-pressed", String(other === button)),
-      );
+      modes.forEach((other) => {
+        other.setAttribute("aria-pressed", String(other === button));
+        other.toggleAttribute("data-selected", other === button);
+      });
       screen.src = base + "art/" + mode + ".png";
       launchLabel.textContent = "Open " + windowTitle[mode].toLowerCase();
     }),
   );
 
+  const tabs = [...station.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  function selectTab(selected: HTMLButtonElement) {
+    for (const tab of tabs) {
+      const active = tab === selected;
+      tab.setAttribute("aria-selected", String(active));
+      tab.toggleAttribute("data-selected", active);
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")!)!.hidden =
+        !active;
+    }
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key))
+        return;
+      event.preventDefault();
+      const next =
+        event.key === "Home"
+          ? tabs[0]
+          : event.key === "End"
+            ? tabs.at(-1)!
+            : tabs[1 - i];
+      selectTab(next);
+      next.focus();
+    });
+  });
   openButton.addEventListener("click", () => {
     title.textContent = windowTitle[mode];
     station
@@ -106,7 +134,7 @@ if (station) {
         gain.disconnect();
       };
       noteButtons[i].animate(
-        [{ background: "#b9ee83", color: "#101510" }, {}],
+        [{ background: "#7cf4ff", color: "#040424" }, {}],
         { duration: 280 },
       );
       status.textContent = "Last note: " + noteButtons[i].dataset.pitch;

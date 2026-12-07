@@ -1,6 +1,6 @@
 # matj.dev
 
-Mateus Junior’s portfolio, project archive, and blog. Built with Astro and Bun. The interactive workstation uses the framework-free CSS package from [Materia UI](https://github.com/bruceblay/materia-ui).
+Mateus Junior’s portfolio, project archive, and blog. Built with Astro and Bun. The interface uses [Materia UI](https://github.com/bruceblay/materia-ui) for its Classic Blue windows, command menus, pixel font, and optional menu sounds.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ bun run dev
 
 - Projects live in `src/data/projects.ts`. Set `added` to the date a project joined the portfolio to position it in the latest-projects list. Set the featured project by slug.
 - Add a Markdown file in `src/content/posts/` to publish a blog post. Its filename becomes its URL. The frontmatter contains `title`, `description`, `category`, and `published`. Mark a post with `featured: true` to promote it on the homepage. If several are marked, the newest wins.
-- The workstation component and its three programs are in `src/components/Workstation.astro` and `src/lib/workstation.ts`.
+- The workstation component and its three programs are in `src/components/Workstation.astro` and `src/lib/workstation.ts`. The Code tab displays the source of `src/components/ProgramMenu.tsx`.
 
 ## GitHub Pages
 

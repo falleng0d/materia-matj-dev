@@ -5,18 +5,21 @@ import { latestProjects } from "../../data/projects";
 ---
 
 <Site title="Projects" section="Projects">
-  <header class="page-intro">
-    <div class="meta accent">~/projects</div>
-    <h1>
-      Projects<span class="period">.</span>
-    </h1>
+  <header class="mako-window page-intro">
+    <div class="meta accent">Portfolio › Projects</div>
+    <h1>Projects</h1>
     <p>Open-source tools, desktop apps, and experiments from my workbench.</p>
   </header>
-  <div class="filters" role="group" aria-label="Filter projects by language">
+  <div
+    class="mako-window filters"
+    role="group"
+    aria-label="Filter projects by language"
+  >
     {["All", ...new Set(latestProjects.map((p) => p.tags[0]))].map((l, i) => (
       <button
         type="button"
         aria-pressed={i === 0 ? "true" : "false"}
+        class="mako-button"
         data-filter={l}
       >
         {l}

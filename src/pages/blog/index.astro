@@ -6,17 +6,15 @@ const posts = await getPosts();
 ---
 
 <Site title="Blog" section="Blog">
-  <header class="page-intro">
-    <div class="meta accent">~/blog</div>
-    <h1>
-      Blog<span class="period">.</span>
-    </h1>
+  <header class="mako-window page-intro">
+    <div class="meta accent">Portfolio › Blog</div>
+    <h1>Blog</h1>
     <p>
       Notes on building software, designing interfaces, and the ideas behind my
       projects.
     </p>
   </header>
-  <div class="index-list">
+  <div class="mako-window index-list">
     <PostList posts={posts} />
   </div>
 </Site>
