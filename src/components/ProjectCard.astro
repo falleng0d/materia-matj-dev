@@ -1,0 +1,36 @@
+---
+import type { Project } from "../data/projects";
+import { at } from "../lib/paths";
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import GitBranch from "@lucide/astro/icons/git-branch";
+import Search from "@lucide/astro/icons/search";
+import Boxes from "@lucide/astro/icons/blocks";
+import Download from "@lucide/astro/icons/download";
+import Activity from "@lucide/astro/icons/activity";
+const { project } = Astro.props as { project: Project };
+const Icon = {
+  git: GitBranch,
+  search: Search,
+  craft: Boxes,
+  download: Download,
+  audio: Activity,
+}[project.art];
+---
+
+<a
+  href={at("projects/" + project.slug + "/")}
+  class={"project-card card-" + project.art}
+  data-language={project.tags[0]}
+>
+  <span class="card-icon">
+    <Icon size={22} strokeWidth={1.7} />
+  </span>
+  <ArrowUpRight class="card-open" size={17} />
+  <h3>{project.title}</h3>
+  <p>{project.description}</p>
+  <div class="tags">
+    {project.tags.map((tag) => (
+      <span>{tag}</span>
+    ))}
+  </div>
+</a>

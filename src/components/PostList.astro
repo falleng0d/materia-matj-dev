@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import { displayDate } from "../lib/blog";
+import { at } from "../lib/paths";
+const { posts } = Astro.props as { posts: CollectionEntry<"posts">[] };
+---
+
+<div class="post-list">
+  {posts.map((post) => (
+    <a href={at("blog/" + post.id + "/")} class="post-row">
+      <div>
+        <span class="meta">{post.data.category}</span>
+        <h3>{post.data.title}</h3>
+      </div>
+      <time datetime={post.data.published.toISOString()}>
+        {displayDate(post.data.published)}
+      </time>
+      <ArrowUpRight size={17} />
+    </a>
+  ))}
+</div>

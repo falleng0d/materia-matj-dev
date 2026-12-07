@@ -1,0 +1,42 @@
+---
+import { render, getCollection } from "astro:content";
+import Site from "../../layouts/Site.astro";
+import { at } from "../../lib/paths";
+import { displayDate } from "../../lib/blog";
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+export async function getStaticPaths() {
+  return (await getCollection("posts")).map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Site
+  title={post.data.title}
+  section="Blog"
+  description={post.data.description}
+>
+  <article class="detail article-detail">
+    <a class="back-link" href={at("blog/")}>
+      <ArrowLeft size={15} />
+      All posts
+    </a>
+    <header class="detail-head">
+      <div class="meta accent">{post.data.category}</div>
+      <h1>{post.data.title}</h1>
+      <p>{post.data.description}</p>
+      <div class="byline">
+        Mateus Junior <span> / </span>
+        <time datetime={post.data.published.toISOString()}>
+          {displayDate(post.data.published)}
+        </time>
+      </div>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Site>

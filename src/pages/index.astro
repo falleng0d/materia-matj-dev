@@ -1,0 +1,133 @@
+---
+import Site from "../layouts/Site.astro";
+import Workstation from "../components/Workstation.astro";
+import SectionHead from "../components/SectionHead.astro";
+import ProjectArt from "../components/ProjectArt.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import PostList from "../components/PostList.astro";
+import { featured, latestProjects } from "../data/projects";
+import { getPosts, displayDate } from "../lib/blog";
+import { at } from "../lib/paths";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import MapPin from "@lucide/astro/icons/map-pin";
+import Folder from "@lucide/astro/icons/folder";
+import BookOpen from "@lucide/astro/icons/book-open";
+const posts = await getPosts();
+const lead = posts.find((post) => post.data.featured) || posts[0];
+---
+
+<Site>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="hero-meta">
+        <span class="status-dot"></span> SOFTWARE ENGINEER <i></i>
+        <span class="place">
+          <MapPin size={12} /> BERLIN, DE
+        </span>
+      </div>
+      <h1>
+        Mateus
+        <br />
+        Junior<span class="period">.</span>
+      </h1>
+      <p>
+        I build developer tools, desktop apps, and playful interfaces for the
+        web.
+      </p>
+      <div class="hero-actions">
+        <a class="primary-btn" href={at("projects/")}>
+          <Folder size={16} />
+          Explore projects
+          <ArrowRight size={16} />
+        </a>
+        <a class="secondary-btn" href={at("blog/")}>
+          <BookOpen size={16} />
+          Read the blog
+        </a>
+      </div>
+    </div>
+    <Workstation />
+  </section>
+  <section class="home-block feature-block">
+    <SectionHead
+      title="Featured project"
+      href={at("projects/")}
+      label="All projects"
+    />
+    <article class="feature-card">
+      <a
+        tabindex="-1"
+        aria-hidden="true"
+        href={at("projects/" + featured.slug + "/")}
+        class="feature-image"
+      >
+        <ProjectArt project={featured} />
+      </a>
+      <div class="feature-copy">
+        <div class="meta accent">
+          <span class="label-line"></span>
+          {featured.kind}
+        </div>
+        <h3>
+          <a href={at("projects/" + featured.slug + "/")}>{featured.title}</a>
+        </h3>
+        <p>{featured.description}</p>
+        <div class="tags">
+          {featured.tags.map((t) => (
+            <span>{t}</span>
+          ))}
+        </div>
+        <a
+          class="text-link accent feature-link"
+          href={at("projects/" + featured.slug + "/")}
+        >
+          View project <ArrowUpRight size={16} />
+        </a>
+      </div>
+    </article>
+  </section>
+  <section class="home-block">
+    <SectionHead title="Latest projects" />
+    <div class="card-grid">
+      {latestProjects.slice(0, 3).map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+  {lead && (
+    <section class="home-block">
+      <SectionHead
+        title="Featured blog post"
+        href={at("blog/")}
+        label="All posts"
+      />
+      <a class="featured-post" href={at("blog/" + lead.id + "/")}>
+        <div class="feature-note-art" aria-hidden="true">
+          <div class="mini-window">
+            <span>~/workstation</span>
+            <strong>&gt;_</strong>
+          </div>
+        </div>
+        <div class="featured-post-copy">
+          <div class="meta accent">
+            {lead.data.category}
+            <span class="meta-divider"> / </span>
+            {displayDate(lead.data.published)}
+          </div>
+          <h3>{lead.data.title}</h3>
+          <p>{lead.data.description}</p>
+          <span class="text-link accent">
+            Read post <ArrowRight size={15} />
+          </span>
+        </div>
+      </a>
+    </section>
+  )}
+  <section class="home-block last-block">
+    <SectionHead title="Recent blog posts" />
+    <PostList
+      posts={posts.filter((post) => post.id !== lead?.id).slice(0, 3)}
+    />
+  </section>
+</Site>

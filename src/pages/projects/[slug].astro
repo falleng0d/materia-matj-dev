@@ -1,0 +1,52 @@
+---
+import Site from "../../layouts/Site.astro";
+import ProjectArt from "../../components/ProjectArt.astro";
+import { projects } from "../../data/projects";
+import { at } from "../../lib/paths";
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+const { project } = Astro.props;
+---
+
+<Site
+  title={project.title}
+  section="Projects"
+  description={project.description}
+>
+  <article class="detail">
+    <a class="back-link" href={at("projects/")}>
+      <ArrowLeft size={15} />
+      All projects
+    </a>
+    <header class="detail-head">
+      <div class="meta accent">{project.kind}</div>
+      <h1>{project.title}</h1>
+      <p>{project.description}</p>
+      <div class="tags">
+        {project.tags.map((t) => (
+          <span>{t}</span>
+        ))}
+      </div>
+    </header>
+    <ProjectArt project={project} />
+    <div class="prose">
+      <h2>About the project</h2>
+      {project.notes.map((note) => (
+        <p>{note}</p>
+      ))}
+    </div>
+    <a
+      class="primary-btn"
+      href={"https://github.com/falleng0d/" + project.repo}
+    >
+      View on GitHub
+      <ArrowUpRight size={16} />
+    </a>
+  </article>
+</Site>

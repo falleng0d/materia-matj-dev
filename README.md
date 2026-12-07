@@ -1,0 +1,30 @@
+# matj.dev
+
+Mateus Junior’s portfolio, project archive, and blog. Built with Astro and Bun. The interactive workstation uses the framework-free CSS package from [Materia UI](https://github.com/bruceblay/materia-ui).
+
+## Run locally
+
+Use Node.js 24 and the Bun version in `package.json`.
+
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
+
+`bun run build` generates static pages in `dist/`. Use `bun run preview` to serve the production build.
+
+## Edit the site
+
+- Projects live in `src/data/projects.ts`. Set `added` to the date a project joined the portfolio to position it in the latest-projects list. Set the featured project by slug.
+- Add a Markdown file in `src/content/posts/` to publish a blog post. Its filename becomes its URL. The frontmatter contains `title`, `description`, `category`, and `published`. Mark a post with `featured: true` to promote it on the homepage. If several are marked, the newest wins.
+- The workstation component and its three programs are in `src/components/Workstation.astro` and `src/lib/workstation.ts`.
+
+## GitHub Pages
+
+Set the repository’s **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The Pages workflow builds pull requests and publishes pushes to `main`. It can also be started manually from the Actions tab.
+
+The build uses the URL returned by GitHub Pages for navigation, canonical URLs, and assets. To reproduce a project-site build locally:
+
+```sh
+PAGES_URL=https://falleng0d.github.io/matj.dev/ bun run build
+```

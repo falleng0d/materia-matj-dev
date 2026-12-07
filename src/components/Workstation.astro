@@ -1,0 +1,136 @@
+---
+import Terminal from "@lucide/astro/icons/terminal";
+import Activity from "@lucide/astro/icons/activity";
+import Grid from "@lucide/astro/icons/grid-2x2";
+import Gamepad from "@lucide/astro/icons/gamepad-2";
+import Pointer from "@lucide/astro/icons/mouse-pointer-2";
+import X from "@lucide/astro/icons/x";
+import { at } from "../lib/paths";
+const modes = [
+  { id: "terminal", name: "Terminal", icon: Terminal },
+  { id: "wave", name: "Synth", icon: Activity },
+  { id: "pixel", name: "Pixel", icon: Grid },
+];
+---
+
+<div class="workstation" data-station data-base={at()}>
+  <div class="window-head">
+    <span>
+      <Gamepad size={15} /> playground.exe
+    </span>
+    <span class="live">
+      <i></i> LIVE
+    </span>
+  </div>
+  <button
+    type="button"
+    class="machine-stage"
+    data-open
+    aria-label="Open terminal playground"
+  >
+    <i class="reg r1" aria-hidden="true">
+      +
+    </i>
+    <i class="reg r2" aria-hidden="true">
+      +
+    </i>
+    <i class="reg r3" aria-hidden="true">
+      +
+    </i>
+    <i class="reg r4" aria-hidden="true">
+      +
+    </i>
+    <img
+      data-machine
+      src={at("art/terminal.png")}
+      width="405"
+      height="282"
+      alt="Pixel art of a beige desktop computer with a green phosphor screen, keyboard, and wired mouse"
+      fetchpriority="high"
+    />
+    <span class="play-hint">
+      <Pointer size={12} /> Click to interact
+    </span>
+  </button>
+  <div class="modebar" role="group" aria-label="Workstation mode">
+    <span class="mode-label">MODE</span>
+    {modes.map(({ id, name, icon: Icon }, i) => (
+      <button
+        type="button"
+        data-mode={id}
+        aria-pressed={i === 0 ? "true" : "false"}
+      >
+        <Icon size={14} />
+        {name}
+      </button>
+    ))}
+  </div>
+  <dialog class="program mako-window" aria-labelledby="program-title">
+    <div class="program-head">
+      <span id="program-title">Terminal</span>
+      <button aria-label="Close program" class="close-program">
+        <X size={20} />
+      </button>
+    </div>
+    <section data-program="terminal">
+      <div class="terminal-lines" role="log" aria-live="polite">
+        matj.dev shell
+        <br />
+        Type “help” for commands.
+      </div>
+      <form class="terminal-input">
+        <label for="command">$</label>
+        <input
+          id="command"
+          name="command"
+          aria-label="Terminal command"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="100"
+        />
+        <button class="mako-button" type="submit">
+          Run
+        </button>
+      </form>
+    </section>
+    <section data-program="wave" hidden>
+      <p>Play a note with the keys A through K or the buttons below.</p>
+      <div class="synth-keys">
+        {["C", "D", "E", "F", "G", "A", "B", "C"].map((note, i) => (
+          <button
+            class="mako-button"
+            data-note={i}
+            aria-label={"Play " + note + (i === 7 ? "5" : "4")}
+          >
+            {note}
+            <small>{"ASDFGHJK"[i]}</small>
+          </button>
+        ))}
+      </div>
+      <p class="synth-status" aria-live="polite">
+        Ready to play.
+      </p>
+    </section>
+    <section data-program="pixel" hidden>
+      <p>
+        Click a pixel to flip it. Use the arrow keys to move and Space to draw.
+      </p>
+      <div class="pixel-board" aria-label="Pixel editor">
+        {Array.from({ length: 96 }, (_, i) => (
+          <button
+            tabindex={i === 0 ? 0 : -1}
+            aria-pressed="false"
+            aria-label={`Pixel ${(i % 12) + 1}, ${Math.floor(i / 12) + 1}`}
+          ></button>
+        ))}
+      </div>
+      <button class="mako-button clear-pixels">Clear drawing</button>
+    </section>
+  </dialog>
+  <noscript>
+    <p class="no-js">Enable JavaScript to play with the workstation.</p>
+  </noscript>
+</div>
+<script>
+  import "../lib/workstation";
+</script>

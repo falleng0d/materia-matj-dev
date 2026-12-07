@@ -1,0 +1,96 @@
+---
+import Terminal from "@lucide/astro/icons/terminal";
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import { at } from "../lib/paths";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "@bruceblay/materia-ui-css";
+import "../styles/site.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  section?: "Home" | "Projects" | "Blog";
+}
+const {
+  title,
+  description = "Mateus Junior is a software engineer in Berlin. Explore his open-source projects, engineering notes, and interactive workstation.",
+  section = "Home",
+} = Astro.props;
+const fullTitle = title
+  ? title + " | Mateus Junior"
+  : "Mateus Junior — Software Engineer in Berlin";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111312" />
+    <meta name="description" content={description} />
+    <title>{fullTitle}</title>
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href={at("favicon.png")} />
+    {import.meta.env.PROD && Astro.site?.hostname !== "localhost" && (
+      <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    )}
+  </head>
+  <body>
+    <a href="#main" class="skip">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href={at()} aria-label="matj.dev home">
+          <span class="brand-icon">
+            <Terminal size={20} strokeWidth={2.6} />
+          </span>
+          matj<span class="brand-extension">.dev</span>
+        </a>
+        <nav aria-label="Main navigation">
+          {(["Home", "Projects", "Blog"] as const).map((item) => (
+            <a
+              class:list={["nav-link", { current: section === item }]}
+              aria-current={section === item ? "page" : undefined}
+              href={at(item === "Home" ? "" : item.toLowerCase() + "/")}
+            >
+              {item}
+            </a>
+          ))}
+          <a class="gh-link" href="https://github.com/falleng0d">
+            GitHub <ArrowUpRight size={14} />
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand" href={at()}>
+          <span class="brand-icon">
+            <Terminal size={17} strokeWidth={2.6} />
+          </span>
+          matj<span class="brand-extension">.dev</span>
+        </a>
+        <small>© {new Date().getUTCFullYear()} Mateus Junior</small>
+        <div class="footer-links">
+          <a href="mailto:mateus@matj.dev">
+            Email <ArrowUpRight size={12} />
+          </a>
+          <a href="https://www.linkedin.com/in/matjdev/">
+            LinkedIn <ArrowUpRight size={12} />
+          </a>
+          <a href="https://github.com/falleng0d">
+            GitHub <ArrowUpRight size={12} />
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
