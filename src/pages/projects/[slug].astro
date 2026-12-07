@@ -1,6 +1,5 @@
 ---
 import Site from "../../layouts/Site.astro";
-import ProjectArt from "../../components/ProjectArt.astro";
 import { projects } from "../../data/projects";
 import { at } from "../../lib/paths";
 import ArrowLeft from "@lucide/astro/icons/arrow-left";
@@ -34,7 +33,6 @@ const { project } = Astro.props;
         ))}
       </div>
     </header>
-    <ProjectArt project={project} />
     <div class="mako-window prose">
       <h2>About the project</h2>
       {project.notes.map((note) => (

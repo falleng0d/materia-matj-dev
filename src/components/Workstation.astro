@@ -1,5 +1,4 @@
 ---
-import X from "@lucide/astro/icons/x";
 import { Code } from "astro:components";
 import { at } from "../lib/paths";
 import ProgramMenu from "./ProgramMenu";
@@ -46,17 +45,73 @@ import programSource from "./ProgramMenu.tsx?raw";
     aria-labelledby="preview-tab"
     class="mako-window stage"
   >
-    <div class="machine-art">
-      <img
-        data-machine
-        src={at("art/terminal.png")}
-        width="405"
-        height="282"
-        alt="Pixel art of a desktop workstation with a CRT monitor and wired keyboard."
-        fetchpriority="high"
-      />
+    <div class="station-console">
+      <ProgramMenu />
+      <section class="mako-window program" aria-labelledby="program-title">
+        <h3 id="program-title" class="program-head">
+          Terminal
+        </h3>
+        <section data-program="terminal">
+          <div class="terminal-lines" role="log" aria-label="Terminal output" aria-live="polite" tabindex="0">
+            <span class="shell-command">$ whoami</span>
+            <br />
+            Mateus Junior · @falleng0d
+            <br />
+            <span class="shell-hint">Type help for commands.</span>
+          </div>
+          <form class="terminal-input">
+            <label for="command">$</label>
+            <input
+              id="command"
+              name="command"
+              placeholder="Enter a command"
+              aria-label="Terminal command"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="100"
+            />
+            <button class="mako-button" type="submit">
+              Run
+            </button>
+          </form>
+        </section>
+        <section data-program="wave" hidden>
+          <p>Play a note with the keys A through K or the buttons below.</p>
+          <div class="synth-keys">
+            {["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"].map((note, i) => (
+              <button
+                class="mako-button"
+                data-note={i}
+                data-pitch={note}
+                aria-keyshortcuts={"ASDFGHJK"[i]}
+              >
+                {note}
+                <small>{"ASDFGHJK"[i]}</small>
+              </button>
+            ))}
+          </div>
+          <p class="synth-status" aria-live="polite">
+            Ready to play.
+          </p>
+        </section>
+        <section data-program="pixel" hidden>
+          <p>
+            Click a pixel to flip it. Use the arrow keys to move and Space to
+            draw.
+          </p>
+          <div class="pixel-board" role="group" aria-label="Pixel editor">
+            {Array.from({ length: 96 }, (_, i) => (
+              <button
+                tabindex={i === 0 ? 0 : -1}
+                aria-pressed="false"
+                aria-label={`Pixel ${(i % 12) + 1}, ${Math.floor(i / 12) + 1}`}
+              ></button>
+            ))}
+          </div>
+          <button class="mako-button clear-pixels">Clear drawing</button>
+        </section>
+      </section>
     </div>
-    <ProgramMenu />
   </div>
   <div
     id="code-pane"
@@ -69,69 +124,6 @@ import programSource from "./ProgramMenu.tsx?raw";
     <p>ProgramMenu.tsx</p>
     <Code code={programSource.trim()} lang="tsx" theme="github-dark" />
   </div>
-  <dialog class="program mako-window" aria-labelledby="program-title">
-    <div class="program-head">
-      <span id="program-title">Terminal</span>
-      <button aria-label="Close program" class="close-program">
-        <X size={20} />
-      </button>
-    </div>
-    <section data-program="terminal">
-      <div class="terminal-lines" role="log" aria-live="polite">
-        matj.dev shell
-        <br />
-        Type “help” for commands.
-      </div>
-      <form class="terminal-input">
-        <label for="command">$</label>
-        <input
-          id="command"
-          name="command"
-          aria-label="Terminal command"
-          autocomplete="off"
-          spellcheck="false"
-          maxlength="100"
-        />
-        <button class="mako-button" type="submit">
-          Run
-        </button>
-      </form>
-    </section>
-    <section data-program="wave" hidden>
-      <p>Play a note with the keys A through K or the buttons below.</p>
-      <div class="synth-keys">
-        {["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"].map((note, i) => (
-          <button
-            class="mako-button"
-            data-note={i}
-            data-pitch={note}
-            aria-keyshortcuts={"ASDFGHJK"[i]}
-          >
-            {note}
-            <small>{"ASDFGHJK"[i]}</small>
-          </button>
-        ))}
-      </div>
-      <p class="synth-status" aria-live="polite">
-        Ready to play.
-      </p>
-    </section>
-    <section data-program="pixel" hidden>
-      <p>
-        Click a pixel to flip it. Use the arrow keys to move and Space to draw.
-      </p>
-      <div class="pixel-board" role="group" aria-label="Pixel editor">
-        {Array.from({ length: 96 }, (_, i) => (
-          <button
-            tabindex={i === 0 ? 0 : -1}
-            aria-pressed="false"
-            aria-label={`Pixel ${(i % 12) + 1}, ${Math.floor(i / 12) + 1}`}
-          ></button>
-        ))}
-      </div>
-      <button class="mako-button clear-pixels">Clear drawing</button>
-    </section>
-  </dialog>
   <noscript>
     <p class="no-js">Enable JavaScript to play with the workstation.</p>
   </noscript>

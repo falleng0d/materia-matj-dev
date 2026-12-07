@@ -1,10 +1,6 @@
 const station = document.querySelector<HTMLElement>("[data-station]");
 if (station) {
   const base = station.dataset.base!;
-  const dialog = station.querySelector<HTMLDialogElement>("dialog")!;
-  const openButton = station.querySelector<HTMLButtonElement>("[data-open]")!;
-  const launchLabel = station.querySelector<HTMLElement>("#launch-label")!;
-  const screen = station.querySelector<HTMLImageElement>("[data-machine]")!;
   const title = station.querySelector<HTMLElement>("#program-title")!;
   const modes = [...station.querySelectorAll<HTMLButtonElement>("[data-mode]")];
   const windowTitle: Record<string, string> = {
@@ -21,8 +17,12 @@ if (station) {
         other.setAttribute("aria-pressed", String(other === button));
         other.toggleAttribute("data-selected", other === button);
       });
-      screen.src = base + "art/" + mode + ".png";
-      launchLabel.textContent = "Open " + windowTitle[mode].toLowerCase();
+      title.textContent = windowTitle[mode];
+      station
+        .querySelectorAll<HTMLElement>("[data-program]")
+        .forEach((panel) => {
+          panel.hidden = panel.dataset.program !== mode;
+        });
     }),
   );
 
@@ -53,29 +53,6 @@ if (station) {
       next.focus();
     });
   });
-  openButton.addEventListener("click", () => {
-    title.textContent = windowTitle[mode];
-    station
-      .querySelectorAll<HTMLElement>("[data-program]")
-      .forEach((p) => (p.hidden = p.dataset.program !== mode));
-    dialog.showModal();
-    if (mode === "terminal") input.focus();
-  });
-  station
-    .querySelector(".close-program")!
-    .addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (
-      event.clientX < rect.left ||
-      event.clientX > rect.right ||
-      event.clientY < rect.top ||
-      event.clientY > rect.bottom
-    )
-      dialog.close();
-  });
-  dialog.addEventListener("close", () => openButton.focus());
   const log = station.querySelector<HTMLElement>(".terminal-lines")!;
   station.querySelector("form")!.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -145,21 +122,23 @@ if (station) {
   noteButtons.forEach((button, i) =>
     button.addEventListener("click", () => playNote(i)),
   );
-  dialog.addEventListener("keydown", (event) => {
-    if (
-      mode !== "wave" ||
-      event.repeat ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.altKey
-    )
-      return;
-    const index = "asdfghjk".indexOf(event.key.toLowerCase());
-    if (index >= 0 && event.key.length === 1) {
-      event.preventDefault();
-      void playNote(index);
-    }
-  });
+  station
+    .querySelector<HTMLElement>("#preview-pane")!
+    .addEventListener("keydown", (event) => {
+      if (
+        mode !== "wave" ||
+        event.repeat ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey
+      )
+        return;
+      const index = "asdfghjk".indexOf(event.key.toLowerCase());
+      if (index >= 0 && event.key.length === 1) {
+        event.preventDefault();
+        void playNote(index);
+      }
+    });
 
   const pixels = [
     ...station.querySelectorAll<HTMLButtonElement>(".pixel-board button"),

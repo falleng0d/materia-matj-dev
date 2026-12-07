@@ -3,13 +3,6 @@ import { Badge } from "@bruceblay/materia-ui";
 import type { Project } from "../data/projects";
 import { at } from "../lib/paths";
 const { project } = Astro.props as { project: Project };
-const orbs = {
-  git: "independent",
-  search: "support",
-  craft: "command",
-  download: "magic",
-  audio: "summon",
-};
 ---
 
 <a
@@ -19,7 +12,7 @@ const orbs = {
 >
   <div class="card-title">
     <span
-      class={"mako-materia-orb mako-materia-orb--" + orbs[project.art]}
+      class={"mako-materia-orb mako-materia-orb--" + project.orb}
       aria-hidden="true"
     ></span>
     <h3>{project.title}</h3>

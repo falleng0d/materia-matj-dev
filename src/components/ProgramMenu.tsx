@@ -29,10 +29,6 @@ export default function ProgramMenu() {
           </button>
         ))}
       </div>
-      <button type="button" className="mako-button launch" data-open="">
-        <span id="launch-label">Open terminal</span>{" "}
-        <span aria-hidden="true">›</span>
-      </button>
     </Card>
   );
 }

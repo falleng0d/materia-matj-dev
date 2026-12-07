@@ -288,31 +288,6 @@ main {
   color: var(--cyan);
   padding: 0 4px;
 }
-.profile {
-  padding: 18px 24px;
-  min-height: 174px;
-  overflow: hidden;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-}
-.city {
-  position: absolute;
-  z-index: -1;
-  right: 4px;
-  bottom: 4px;
-  width: 51%;
-  height: calc(100% - 8px);
-  object-fit: cover;
-  object-position: 70% 65%;
-  image-rendering: pixelated;
-  mask-image: linear-gradient(to right, transparent, #000 22%);
-  border-radius: 0 2px 2px 0;
-}
-.profile-copy {
-  position: relative;
-  max-width: 70%;
-}
 .profile h1 {
   margin: 8px 0 4px;
   color: #fff;
@@ -324,13 +299,6 @@ main {
 .role span {
   padding: 0 3px;
   color: #bac2ff;
-}
-.profile .intro {
-  max-width: 575px;
-  font-size: 25px;
-  line-height: 1.08;
-  margin-top: 8px;
-  color: #e3e1f3;
 }
 .home-block,
 .workstation {
@@ -365,52 +333,6 @@ main {
   left: -12px;
   margin-top: -8px;
 }
-.stage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(24px, 6.6vw, 112px);
-  min-height: 254px;
-  padding: 20px clamp(18px, 4vw, 64px);
-  background: radial-gradient(
-    ellipse at 42% 65%,
-    #151b40 0%,
-    #0a0c20 42%,
-    #050610 80%
-  );
-  isolation: isolate;
-}
-.machine-art {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex: 0 1 338px;
-  min-width: 0;
-}
-.machine-art::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 30% -15% -3%;
-  background:
-    repeating-linear-gradient(0deg, #555b9036 0 1px, transparent 1px 16px),
-    repeating-linear-gradient(90deg, #555b9036 0 1px, transparent 1px 23px);
-  transform: perspective(190px) rotateX(58deg);
-  mask-image: radial-gradient(ellipse, #000 10%, transparent 71%);
-}
-.machine-art img {
-  width: 100%;
-  height: auto;
-  max-height: 230px;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
-.program-menu {
-  width: clamp(205px, 19vw, 286px);
-  flex-shrink: 0;
-  gap: 8px;
-  padding: 13px 21px 14px;
-}
 .program-menu .mako-card-title {
   font-size: 29px;
 }
@@ -432,12 +354,6 @@ main {
 }
 .mode[data-selected] {
   color: #fff;
-}
-.program-menu .launch {
-  font-size: 24px;
-  padding: 4px 10px 5px;
-  align-self: start;
-  margin: 5px 0 0 12px;
 }
 .code-pane {
   background: #08091a;
@@ -481,39 +397,6 @@ main {
 .feature .mako-separator,
 .featured-post .mako-separator {
   margin: 9px -15px 11px;
-}
-.feature-body {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: clamp(18px, 2.1vw, 36px);
-  align-items: center;
-  padding: 1px 0 7px;
-}
-.feature-image {
-  display: block;
-}
-.project-art {
-  position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: #0a1028;
-  border: 2px solid #727891;
-  box-shadow: 0 0 0 1px #23253e;
-  min-height: 170px;
-  height: 100%;
-}
-.project-art img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1) sepia(0.87) saturate(2.7) hue-rotate(134deg);
-}
-.art-corner {
-  color: var(--subtle);
-  font-size: 20px;
 }
 .feature-copy .meta,
 .featured-post-copy .meta {
@@ -652,7 +535,6 @@ footer span {
 }
 .index-list,
 .detail-head,
-.detail > .project-art,
 .prose,
 .detail > .primary-btn {
   margin-top: 12px;
@@ -663,13 +545,6 @@ footer span {
 .detail-head .byline {
   margin-top: 12px;
   font-size: 23px;
-}
-.detail > .project-art {
-  height: clamp(160px, 24vw, 280px);
-}
-.detail > .project-art img {
-  object-fit: contain;
-  background: #111b20;
 }
 .prose {
   line-height: 1.2;
@@ -722,15 +597,6 @@ dialog::backdrop {
   justify-content: space-between;
   margin-bottom: 12px;
   gap: 12px;
-}
-.close-program {
-  border: 0;
-  background: none;
-  color: white;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
 }
 .search-results {
   display: grid;
@@ -833,22 +699,10 @@ dialog::backdrop {
   outline-color: white;
 }
 @media (min-width: 1650px) {
-  .profile {
-    min-height: 194px;
-  }
-  .stage {
-    min-height: 278px;
-  }
 }
 @media (max-width: 1100px) {
   .content-column {
     padding-inline: 19px;
-  }
-  .profile-copy {
-    max-width: 72%;
-  }
-  .stage {
-    gap: 26px;
   }
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -859,9 +713,6 @@ dialog::backdrop {
   .settings,
   .top-tools {
     gap: 9px;
-  }
-  .profile .intro {
-    max-width: 420px;
   }
 }
 @media (max-width: 800px) {
@@ -918,27 +769,8 @@ dialog::backdrop {
   .content-column {
     padding: 12px;
   }
-  .profile {
-    padding: 16px;
-    min-height: 158px;
-  }
-  .profile .intro {
-    font-size: 23px;
-  }
   .profile .role {
     font-size: 24px;
-  }
-  .program-menu {
-    width: 180px;
-    padding: 12px 15px;
-  }
-  .stage {
-    padding: 18px;
-    gap: 12px;
-    min-height: 224px;
-  }
-  .feature-body {
-    grid-template-columns: 0.73fr 1fr;
   }
   .feature-copy p {
     font-size: 23px;
@@ -996,11 +828,6 @@ dialog::backdrop {
     padding: 0;
     font-size: 22px;
   }
-  .program-menu .launch {
-    white-space: nowrap;
-    gap: 4px;
-    padding: 4px 7px;
-  }
   .theme-picker select {
     width: 127px;
     font-size: 22px;
@@ -1050,18 +877,9 @@ dialog::backdrop {
   .profile h1 {
     font-size: 50px;
   }
-  .profile .city {
-    width: 48%;
-  }
-  .profile .intro {
-    max-width: 350px;
-  }
   .home-block,
   .workstation {
     margin-top: 10px;
-  }
-  .profile-copy {
-    max-width: 81%;
   }
   .playground-bar {
     padding: 5px 12px;
@@ -1073,25 +891,12 @@ dialog::backdrop {
   .mako-tabs-list {
     gap: 13px;
   }
-  .stage {
-    gap: 6px;
-    padding: 12px 10px;
-    min-height: 200px;
-  }
-  .program-menu {
-    width: 155px;
-    padding: 9px 12px;
-  }
   .program-menu .mode {
     font-size: 23px;
     gap: 5px;
   }
   .program-menu .mako-card-title {
     font-size: 25px;
-  }
-  .program-menu .launch {
-    font-size: 21px;
-    margin-left: 2px;
   }
   .program-menu .mako-separator {
     margin: 0 -8px;
@@ -1146,42 +951,11 @@ dialog::backdrop {
   }
 }
 @media (max-width: 440px) {
-  .profile {
-    min-height: 176px;
-    padding: 12px;
-  }
-  .profile-copy {
-    max-width: 94%;
-  }
-  .profile .intro {
-    max-width: 76%;
-    font-size: 22px;
-  }
-  .profile .city {
-    width: 57%;
-    opacity: 0.62;
-    mask-image: linear-gradient(to right, transparent, #000 58%);
-  }
   .profile .role {
     font-size: 23px;
   }
-  .feature-body {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .feature .project-art {
-    min-height: 124px;
-  }
   .card-grid {
     grid-template-columns: 1fr;
-  }
-  .stage {
-    gap: 0;
-    min-height: 184px;
-  }
-  .program-menu {
-    width: 156px;
-    padding: 9px 10px;
   }
   .program-menu .mako-card-title {
     font-size: 23px;
@@ -1238,7 +1012,206 @@ dialog::backdrop {
     padding-inline: 7px;
     column-gap: 5px;
   }
+}
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 17px 22px;
+}
+.profile .intro {
+  max-width: 680px;
+  margin-top: 8px;
+  font-size: 26px;
+  line-height: 1.1;
+  color: #e3e1f3;
+}
+.collection-stats {
+  min-width: 170px;
+  padding: 10px 15px;
+}
+.collection-stats a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 17px;
+  padding: 4px 0;
+  font-size: 25px;
+  color: var(--cyan);
+}
+.collection-stats strong {
+  font: 13px var(--mako-font-num);
+  color: white;
+}
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 256px;
+  padding: 24px 20px;
+  background: radial-gradient(ellipse at center, #10142c, #050610 80%);
+}
+.station-console {
+  width: min(760px, 100%);
+  display: grid;
+  grid-template-columns: minmax(145px, 0.55fr) minmax(0, 1.45fr);
+  gap: 5px;
+  align-items: stretch;
+}
+.program-menu {
+  min-width: 0;
+  gap: 9px;
+  padding: 12px 19px;
+}
+.program {
+  min-width: 0;
+  padding: 12px 16px;
+}
+.program .program-head {
+  font-size: 29px;
+  margin: 0 0 9px;
+}
+.terminal-lines {
+  height: 91px;
+}
+.terminal-lines .shell-command {
+  color: #81dffc;
+}
+.terminal-lines .shell-hint {
+  color: #bdc4e1;
+}
+.terminal-input input::placeholder {
+  color: #9ba2c1;
+}
+.feature-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 25px;
+  padding: 2px 0 8px;
+}
+.feature-copy .mako-button {
+  margin-top: 13px;
+}
+.project-facts {
+  border-left: 1px solid #9395bc;
+  padding: 4px 0 4px 20px;
+}
+.project-facts h4 {
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--cyan);
+  margin: 0 0 5px;
+}
+.project-facts h4:not(:first-child) {
+  margin-top: 12px;
+}
+.project-facts a {
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+.project-facts .tags {
+  margin: 0;
+}
+@media (max-width: 1100px) {
+  .profile .intro {
+    font-size: 24px;
+  }
+  .collection-stats {
+    min-width: 145px;
+  }
+}
+@media (max-width: 860px) {
+  .profile {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .collection-stats {
+    display: flex;
+    gap: 18px;
+    justify-self: start;
+    min-width: 0;
+    padding: 3px 10px;
+  }
+  .collection-stats a {
+    font-size: 22px;
+    gap: 7px;
+  }
+  .collection-stats strong {
+    font-size: 10px;
+  }
+  .stage {
+    padding: 17px 10px;
+  }
+  .station-console {
+    grid-template-columns: minmax(130px, 0.55fr) minmax(0, 1.45fr);
+  }
+  .program-menu,
+  .program {
+    padding: 11px 12px;
+  }
+}
+@media (max-width: 680px) {
+  .profile {
+    padding: 13px;
+    gap: 10px;
+  }
+  .collection-stats {
+    gap: 16px;
+  }
+  .profile .intro {
+    font-size: 23px;
+  }
+  .feature-body {
+    gap: 15px;
+  }
+}
+@media (max-width: 520px) {
+  .station-console {
+    grid-template-columns: 1fr;
+  }
   .program-menu {
-    width: 146px;
+    gap: 4px;
+    padding: 6px 12px;
+  }
+  .program-menu .mako-separator {
+    display: none;
+  }
+  .program-menu [role="group"] {
+    display: flex;
+    gap: 9px;
+    justify-content: space-between;
+  }
+  .program-menu .mode {
+    width: auto;
+    padding: 2px 1px 2px 11px;
+    font-size: 22px;
+    gap: 4px;
+  }
+  .program-menu .mako-materia-orb {
+    width: 13px;
+    height: 13px;
+  }
+  .program-menu .mode::before {
+    width: 20px;
+    left: -9px;
+    margin-top: -5px;
+  }
+  .stage {
+    padding: 12px 9px;
+  }
+  .feature-body {
+    grid-template-columns: 1fr;
+  }
+  .project-facts {
+    border: 0;
+    border-top: 1px solid #73769b;
+    padding: 10px 0 0;
+  }
+  .terminal-lines {
+    font-size: 13px;
+  }
+  .pixel-board {
+    width: min(100%, 240px);
   }
 }

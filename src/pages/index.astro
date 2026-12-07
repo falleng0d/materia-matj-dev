@@ -3,7 +3,6 @@ import { Window, Badge } from "@bruceblay/materia-ui";
 import Site from "../layouts/Site.astro";
 import Workstation from "../components/Workstation.astro";
 import SectionHead from "../components/SectionHead.astro";
-import ProjectArt from "../components/ProjectArt.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import PostList from "../components/PostList.astro";
 import { featured, latestProjects } from "../data/projects";
@@ -15,13 +14,6 @@ const lead = posts.find((post) => post.data.featured) || posts[0];
 
 <Site>
   <section class="mako-window profile" aria-labelledby="profile-name">
-    <img
-      class="city"
-      src={at("art/berlin-night.png")}
-      alt=""
-      width="400"
-      height="145"
-    />
     <div class="profile-copy">
       <div class="crumb">
         Portfolio <span>›</span> Home
@@ -35,6 +27,16 @@ const lead = posts.find((post) => post.data.featured) || posts[0];
         web.
       </p>
     </div>
+    <div class="mako-window collection-stats" aria-label="Portfolio collection">
+      <a href={at("projects/")}>
+        <span>Projects</span>
+        <strong>{latestProjects.length}</strong>
+      </a>
+      <a href={at("blog/")}>
+        <span>Blog posts</span>
+        <strong>{posts.length}</strong>
+      </a>
+    </div>
   </section>
   <Workstation />
   <section id="featured-project" class="home-block mako-window feature">
@@ -45,27 +47,27 @@ const lead = posts.find((post) => post.data.featured) || posts[0];
     />
     <div class="mako-separator"></div>
     <div class="feature-body">
-      <a
-        class="feature-image"
-        href={at("projects/" + featured.slug + "/")}
-        aria-label={"Explore " + featured.title}
-      >
-        <ProjectArt project={featured} />
-      </a>
       <div class="feature-copy">
         <div class="meta">{featured.kind}</div>
         <h3>
           <a href={at("projects/" + featured.slug + "/")}>{featured.title}</a>
         </h3>
         <p>{featured.description}</p>
+        <a class="mako-button" href={at("projects/" + featured.slug + "/")}>
+          View project ›
+        </a>
+      </div>
+      <div class="project-facts">
+        <h4>Repository</h4>
+        <a href={"https://github.com/falleng0d/" + featured.repo}>
+          falleng0d/{featured.repo} ↗
+        </a>
+        <h4>Stack</h4>
         <div class="tags">
           {featured.tags.map((t) => (
             <Badge>{t}</Badge>
           ))}
         </div>
-        <a class="mako-button" href={at("projects/" + featured.slug + "/")}>
-          View project ›
-        </a>
       </div>
     </div>
   </section>
