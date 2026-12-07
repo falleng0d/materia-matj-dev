@@ -23,7 +23,7 @@ bun run dev
 
 Set the repository’s **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The Pages workflow builds pull requests and publishes pushes to `main`. It can also be started manually from the Actions tab.
 
-The build uses the URL returned by GitHub Pages for navigation, canonical URLs, and assets. To reproduce a project-site build locally:
+The workflow derives the project-site URL from the repository owner and name. If you connect a custom domain, set the Actions repository variable `PAGES_URL` to its full URL for navigation, canonical URLs, and assets. To reproduce a project-site build locally:
 
 ```sh
 PAGES_URL=https://falleng0d.github.io/materia-matj-dev/ bun run build
