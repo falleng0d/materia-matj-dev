@@ -1,0 +1,18 @@
+{
+  "name": "matj-portfolio",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@bruceblay/materia-ui-css": "0.1.2",
+    "@fontsource-variable/space-grotesk": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@lucide/astro": "^1.88.0",
+    "astro": "7.4.14"
+  }
+}
