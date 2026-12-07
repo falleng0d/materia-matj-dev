@@ -26,5 +26,5 @@ Set the repository’s **Settings → Pages → Build and deployment → Source*
 The build uses the URL returned by GitHub Pages for navigation, canonical URLs, and assets. To reproduce a project-site build locally:
 
 ```sh
-PAGES_URL=https://falleng0d.github.io/matj.dev/ bun run build
+PAGES_URL=https://falleng0d.github.io/materia-matj-dev/ bun run build
 ```
