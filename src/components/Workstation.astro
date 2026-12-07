@@ -26,7 +26,7 @@ const modes = [
     type="button"
     class="machine-stage"
     data-open
-    aria-label="Open terminal playground"
+    aria-labelledby="launch-label"
   >
     <i class="reg r1" aria-hidden="true">
       +
@@ -49,7 +49,7 @@ const modes = [
       fetchpriority="high"
     />
     <span class="play-hint">
-      <Pointer size={12} /> Click to interact
+      <Pointer size={12} /><span id="launch-label">Open terminal</span>
     </span>
   </button>
   <div class="modebar" role="group" aria-label="Workstation mode">
@@ -96,11 +96,12 @@ const modes = [
     <section data-program="wave" hidden>
       <p>Play a note with the keys A through K or the buttons below.</p>
       <div class="synth-keys">
-        {["C", "D", "E", "F", "G", "A", "B", "C"].map((note, i) => (
+        {["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"].map((note, i) => (
           <button
             class="mako-button"
             data-note={i}
-            aria-label={"Play " + note + (i === 7 ? "5" : "4")}
+            data-pitch={note}
+            aria-keyshortcuts={"ASDFGHJK"[i]}
           >
             {note}
             <small>{"ASDFGHJK"[i]}</small>
@@ -115,7 +116,7 @@ const modes = [
       <p>
         Click a pixel to flip it. Use the arrow keys to move and Space to draw.
       </p>
-      <div class="pixel-board" aria-label="Pixel editor">
+      <div class="pixel-board" role="group" aria-label="Pixel editor">
         {Array.from({ length: 96 }, (_, i) => (
           <button
             tabindex={i === 0 ? 0 : -1}

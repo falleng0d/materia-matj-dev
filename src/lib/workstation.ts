@@ -3,6 +3,7 @@ if (station) {
   const base = station.dataset.base!;
   const dialog = station.querySelector<HTMLDialogElement>("dialog")!;
   const openButton = station.querySelector<HTMLButtonElement>("[data-open]")!;
+  const launchLabel = station.querySelector<HTMLElement>("#launch-label")!;
   const screen = station.querySelector<HTMLImageElement>("[data-machine]")!;
   const title = station.querySelector<HTMLElement>("#program-title")!;
   const modes = [...station.querySelectorAll<HTMLButtonElement>("[data-mode]")];
@@ -20,10 +21,7 @@ if (station) {
         other.setAttribute("aria-pressed", String(other === button)),
       );
       screen.src = base + "art/" + mode + ".png";
-      openButton.setAttribute(
-        "aria-label",
-        "Open " + windowTitle[mode].toLowerCase() + " playground",
-      );
+      launchLabel.textContent = "Open " + windowTitle[mode].toLowerCase();
     }),
   );
 
@@ -111,9 +109,7 @@ if (station) {
         [{ background: "#b9ee83", color: "#101510" }, {}],
         { duration: 280 },
       );
-      status.textContent = noteButtons[i]
-        .getAttribute("aria-label")!
-        .replace("Play ", "Last note: ");
+      status.textContent = "Last note: " + noteButtons[i].dataset.pitch;
     } catch {
       status.textContent = "Audio is unavailable in this browser.";
     }
